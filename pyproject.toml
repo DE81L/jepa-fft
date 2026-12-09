@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jepa-fft"
+version = "0.1.0"
+description = "FFT (Food For Thought): a fast local runtime for a 2.6B open model on a 6 GB GPU, a sandboxed coding agent, an OpenAI-compatible API with tools, and a memory layer"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+gpu = ["torch", "transformers", "accelerate", "safetensors", "datasets", "bitsandbytes", "sentence-transformers"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-q"

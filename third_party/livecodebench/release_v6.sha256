@@ -1,0 +1,12 @@
+# LiveCodeBench release_v6 pinned parts (see NOTICE beside this file).
+# Dataset: Hugging Face livecodebench/code_generation_lite
+# Revision: 0fe84c3912ea0c4d4a78037083943e8f0c4dd505 (fetched 2026-11-25)
+# URL: https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/<name>
+# Composition (official ALLOWED_FILES["release_v6"]): the parts below, read top to bottom.
+# Columns: <sha256>  <bytes>  <name>
+2bd02b38beb48e8c46b5b9987095d999ff38cd8efc255ea5d58974317c48f63f  1252609773  test.jsonl
+095df7c5daf15f882c51a9deb84085cff1e073495a5dbcf95015a564d485f3a3  713377060  test2.jsonl
+28ed26cc83363ce3f1fe2d5fad9f8393077beb1907b167a31bd3b32f80801b79  623360766  test3.jsonl
+d711138ddaebfcf5f8ec6a4283ee677298c0f5c5d374a235af92aaf0584510da  1204644685  test4.jsonl
+7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214  557699297  test5.jsonl
+bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5  134303240  test6.jsonl

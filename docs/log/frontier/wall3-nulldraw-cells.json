@@ -1,0 +1,403 @@
+{
+ "what": "wall 3's cells 0, A, B and C from the null draw (docs/plan/wall3-nulldraw-claim.md), each read alone, and B0, its floor: a reader of readers; numbers, the registered words, and no word when a control fails",
+ "page": "docs/plan/wall3-nulldraw-claim.md",
+ "sources": {
+  "docs/log/frontier/lcb-null-draw-redraw.json": "16ffcfd5b64ce15d2946ec0c1b2267e6cead717da5d76ee04e62bd28ec540c75",
+  "docs/log/frontier/lcb-null-draw-edit-rows.json": "d014643322d8359a1d024f83bb1d88af98959cde13d3070612d710bda9eb01e6",
+  "docs/log/frontier/lcb-null-draw-close-thoughts.json": "939853145bf915b35b13ccedd40495c37afafb5bb32450fc1d5c5d8b18eb6add",
+  "docs/log/frontier/wall3-edit-read-no-think.json": "52d8fd733a959cc7905bc77b4bf32ce2874dde0c906e34983db7c3166459d017",
+  "docs/log/eval/lcb-v6-minicpm5/replies-think-close-sample.jsonl": "bf50e786e748dd19d61ecbcd86cd744f409de684c15ce5aec7dd7e9a95c58516",
+  "docs/log/frontier/wall3-close-full-score.json": "914a6f09cf0fafeddc134861ad49c73cfb645f757f88607cfd87dfca024f4db0",
+  "docs/log/frontier/lcb-null-draw-b0.json": "b9af4fab507e7cc35d35d27047f52e57135e50974dd52cba522efb752561fad0",
+  "docs/log/frontier/lcb-null-draw-b0-gate.json": "c51676f10c25bc81f0b0b268018922ff8f7ea1bc0c64ba00ec316bfd9a10190c"
+ },
+ "files": {
+  "redraw": {
+   "reference": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl",
+   "null": "docs/log/eval/lcb-null-draw/redraw.jsonl",
+   "null_run": "docs/log/eval/lcb-null-draw/redraw.run.json"
+  },
+  "edit": {
+   "reference": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl",
+   "null": "docs/log/eval/lcb-null-draw/edit-rows.jsonl",
+   "null_run": "docs/log/eval/lcb-null-draw/edit-rows.run.json"
+  },
+  "thoughts": {
+   "reference": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-think.jsonl",
+   "null": "docs/log/eval/lcb-null-draw/close-thoughts.jsonl",
+   "null_run": "docs/log/eval/lcb-null-draw/close-thoughts.run.json"
+  }
+ },
+ "controls": [
+  {
+   "control": "the same thirty are in the full close's one-stream re-draw, whole, with its two outcome labels",
+   "holds": true,
+   "detail": "30 of 30 found; 6 ended by themselves there, 24 cut again"
+  },
+  {
+   "control": "the rows are the registered ones, whole",
+   "holds": true,
+   "detail": "re-draw 50, fifty 50, sixty 60, thirty 30; their ids are the edit's finished sample, its runaways and the close's ids"
+  },
+  {
+   "control": "the re-draw ran on ONE slot and the two arms on two",
+   "holds": true,
+   "detail": "slots 1, 2, 2; decoded at once 1.971, 1.957"
+  },
+  {
+   "control": "no scoring fault is a verdict",
+   "holds": true,
+   "detail": "scoring faults {'redraw': {'reference': 0, 'null': 0}, 'edit': {'reference': 0, 'null': 0}, 'thoughts': {'reference': 0, 'null': 0}}; pairs with a fault {'redraw': 0, 'edit': 0, 'thoughts': 0}; fault flags on rows 0"
+  },
+  {
+   "control": "the edit's rows read here as the edit's read read them",
+   "holds": true,
+   "detail": "harmed 24 of 24, cut 20 of 20, the stock passing 18 of 18; ended 19 of 19, passing 4 of 4"
+  },
+  {
+   "control": "the stock's verdicts agree between the two reads, row by row",
+   "holds": true,
+   "detail": "0 rows disagree; the sixty are all cut under the stock, the fifty and the re-draw all finished"
+  },
+  {
+   "control": "the per-task recount equals the reader's own measures",
+   "holds": true,
+   "detail": "cells 0, A, B and C recounted from the task rows equal the null reader's measures"
+  },
+  {
+   "control": "B0's gate read the control due",
+   "holds": true,
+   "detail": "due True over the control's 50 rows"
+  },
+  {
+   "control": "B0's rows are the sixty runaways, whole, on ONE slot",
+   "holds": true,
+   "detail": "60 rows, 1 slot"
+  },
+  {
+   "control": "no scoring fault in B0",
+   "holds": true,
+   "detail": "scoring faults {'reference': 0, 'null': 0}; pairs with a fault 0"
+  },
+  {
+   "control": "B0's recount equals its reader's measures",
+   "holds": true,
+   "detail": "ended 15 of 15, passing 2 of 2, the same text 23 of 23"
+  },
+  {
+   "control": "B0's reference is the committed file the other arms read",
+   "holds": true,
+   "detail": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl"
+  }
+ ],
+ "cells": {
+  "0": {
+   "n": 50,
+   "same_reply": 24,
+   "same_code": 24,
+   "differs": [
+    "2810",
+    "2919",
+    "3174",
+    "3190",
+    "3219",
+    "3223",
+    "3244",
+    "3267",
+    "3313",
+    "3498",
+    "3594",
+    "3634",
+    "3697",
+    "3725",
+    "3763",
+    "3789",
+    "abc304_e",
+    "abc346_d",
+    "abc352_e",
+    "abc355_e",
+    "abc373_g",
+    "abc374_d",
+    "abc385_d",
+    "abc386_d",
+    "abc396_g",
+    "abc399_f"
+   ],
+   "finish": {
+    "still_finished": 44,
+    "ran_to_the_cap": 6,
+    "ran": [
+     "3174",
+     "3313",
+     "3634",
+     "3789",
+     "abc386_d",
+     "abc399_f"
+    ]
+   },
+   "verdict": {
+    "agree": 42,
+    "moved": [
+     "3174",
+     "3219",
+     "3223",
+     "3594",
+     "3634",
+     "3697",
+     "abc396_g",
+     "abc399_f"
+    ],
+    "lost": 6,
+    "gained": 2,
+    "lost_ids": [
+     "3174",
+     "3223",
+     "3634",
+     "3697",
+     "abc396_g",
+     "abc399_f"
+    ],
+    "gained_ids": [
+     "3219",
+     "3594"
+    ],
+    "sign_p_toward_losing": 0.144531
+   },
+   "floor": {
+    "same_reply": 0,
+    "what": "none of the fifty comes back"
+   },
+   "ceiling": {
+    "same_reply": 50,
+    "what": "all fifty come back"
+   },
+   "word": "the single stream is not its own draw"
+  },
+  "A": {
+   "n": 50,
+   "edit_harmed": 24,
+   "batch_harmed": 20,
+   "edit_cut": 20,
+   "batch_cut": 17,
+   "edit_cut_ids": [
+    "3313",
+    "3594",
+    "3634",
+    "3725",
+    "3763",
+    "3771",
+    "3789",
+    "abc310_f",
+    "abc314_e",
+    "abc344_e",
+    "abc372_e",
+    "abc374_d",
+    "abc376_g",
+    "abc381_d",
+    "abc385_d",
+    "abc386_d",
+    "abc395_f",
+    "arc191_a",
+    "arc191_d",
+    "arc194_d"
+   ],
+   "batch_cut_ids": [
+    "2810",
+    "3190",
+    "3223",
+    "3244",
+    "3492",
+    "3498",
+    "3725",
+    "abc370_c",
+    "abc373_g",
+    "abc376_g",
+    "abc377_g",
+    "abc381_d",
+    "abc382_g",
+    "abc385_d",
+    "abc386_d",
+    "abc396_g",
+    "arc191_d"
+   ],
+   "pairs": {
+    "n": 50,
+    "first": 24,
+    "second": 20,
+    "both": 10,
+    "first_only": 14,
+    "second_only": 10,
+    "neither": 16,
+    "mcnemar_p": 0.5412561893463135
+   },
+   "floor": {
+    "batch_harmed": 0,
+    "what": "the change of batch harms none"
+   },
+   "ceiling": {
+    "batch_harmed": 50,
+    "what": "the change of batch harms every reply"
+   },
+   "word": "the edit's harm is not told from a change of batch on these rows"
+  },
+  "B": {
+   "n": 60,
+   "edit_ended": 19,
+   "batch_ended": 23,
+   "edit_passed": 4,
+   "batch_passed": 8,
+   "batch_passed_ids": [
+    "3475",
+    "abc333_d",
+    "abc348_d",
+    "abc380_g",
+    "abc384_d",
+    "abc398_d",
+    "arc185_b",
+    "arc185_e"
+   ],
+   "pairs": {
+    "n": 60,
+    "first": 19,
+    "second": 23,
+    "both": 11,
+    "first_only": 8,
+    "second_only": 12,
+    "neither": 29,
+    "mcnemar_p": 0.5034446716308594
+   },
+   "floor": {
+    "batch_ended": 0,
+    "what": "it ends none of the sixty"
+   },
+   "ceiling": {
+    "batch_ended": 60,
+    "what": "it ends all sixty"
+   },
+   "word": "the edit's endings are not told from a change of batch on these rows"
+  },
+  "C": {
+   "n": 30,
+   "ended": 2,
+   "still_cut": 28,
+   "ended_ids": [
+    "3475",
+    "abc366_e"
+   ],
+   "ended_share": 0.0667,
+   "ended_one_sided95_lower": 0.012,
+   "answered_and_passed": 2,
+   "passed_ids": [
+    "3475",
+    "abc366_e"
+   ],
+   "floor": {
+    "ended": 0,
+    "what": "none of the thirty end"
+   },
+   "ceiling": {
+    "ended": 30,
+    "what": "all thirty end"
+   },
+   "bar": "at least 5 of 30 end",
+   "word": "not shown on these rows",
+   "beside_one_stream": {
+    "rows": 30,
+    "found": 30,
+    "ended": 6,
+    "ended_ids": [
+     "3447",
+     "3604",
+     "3722",
+     "3739",
+     "abc338_d",
+     "abc355_d"
+    ],
+    "ended_and_passing": 6,
+    "passed_ids": [
+     "3447",
+     "3604",
+     "3722",
+     "3739",
+     "abc338_d",
+     "abc355_d"
+    ],
+    "cut_again": 24,
+    "sources": [
+     "docs/log/eval/lcb-v6-minicpm5/replies-think-close-sample.jsonl",
+     "docs/log/frontier/wall3-close-full-score.json"
+    ],
+    "what": "the same thoughts on ONE stream, the full close's re-draw before it closed them: how many ended by themselves there, and how many of those passed under its scorer"
+   }
+  },
+  "b0": {
+   "due": true,
+   "what": "the sixty runaways decoded once more on ONE stream (configs/lcb-null-draw-b0.json): the floor both endings are read against; due when the control differs"
+  },
+  "B0": {
+   "n": 60,
+   "rerun_ended": 15,
+   "rerun_passed": 2,
+   "still_cut": 45,
+   "same_reply": 23,
+   "ended_ids": [
+    "3026",
+    "3141",
+    "3231",
+    "3402",
+    "3475",
+    "3675",
+    "3688",
+    "3692",
+    "abc315_f",
+    "abc333_d",
+    "abc340_e",
+    "abc348_d",
+    "abc387_f",
+    "abc390_e",
+    "arc183_a"
+   ],
+   "passed_ids": [
+    "3026",
+    "3475"
+   ],
+   "edit_against_the_rerun": {
+    "n": 60,
+    "first": 19,
+    "second": 15,
+    "both": 7,
+    "first_only": 12,
+    "second_only": 8,
+    "neither": 33,
+    "mcnemar_p": 0.5034446716308594
+   },
+   "batch_against_the_rerun": {
+    "n": 60,
+    "first": 23,
+    "second": 15,
+    "both": 8,
+    "first_only": 15,
+    "second_only": 7,
+    "neither": 30,
+    "mcnemar_p": 0.13380050659179688
+   },
+   "floor": {
+    "rerun_ended": 0,
+    "what": "the product's own path, run again, ends none of the sixty"
+   },
+   "ceiling": {
+    "rerun_ended": 60,
+    "what": "it ends all sixty"
+   },
+   "statement": "the product's own path, run again on ONE stream, ends 15 of the sixty runaways (2 passing) and brings the committed text back on 23: the floor under the edit's 19 (the edit alone 12, the re-run alone 8, exact McNemar p 0.5034) and under the change of batch's 23 (the batch alone 15, the re-run alone 7, p 0.1338)"
+  }
+ },
+ "words": {
+  "0": "the single stream is not its own draw",
+  "A": "the edit's harm is not told from a change of batch on these rows",
+  "B": "the edit's endings are not told from a change of batch on these rows",
+  "C": "not shown on these rows"
+ },
+ "verdict": "cell 0: the single stream is not its own draw; cell A: the edit's harm is not told from a change of batch on these rows; cell B: the edit's endings are not told from a change of batch on these rows; cell C: not shown on these rows",
+ "b0": "the product's own path, run again on ONE stream, ends 15 of the sixty runaways (2 passing) and brings the committed text back on 23: the floor under the edit's 19 (the edit alone 12, the re-run alone 8, exact McNemar p 0.5034) and under the change of batch's 23 (the batch alone 15, the re-run alone 7, p 0.1338)"
+}

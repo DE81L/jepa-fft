@@ -1,0 +1,238 @@
+{
+ "what": "the agent cells' claims, paired by exercise (scripts/exercism_agent_read.py)",
+ "agent": "docs/log/exercism-minicpm5-2b-nf4-xprime-agent.json",
+ "agent_work": "docs/log/exercism/minicpm5-2b-nf4-xprime-agent",
+ "floor": "docs/log/exercism/minicpm5-2b-nf4-xprime",
+ "versus": null,
+ "versus_work": null,
+ "tokenizer": "hf:openbmb/MiniCPM5-2B",
+ "model": "hf:openbmb/MiniCPM5-2B",
+ "set": "xprime",
+ "constrain_action": false,
+ "episodes": {
+  "status": {
+   "submitted": 31,
+   "step_limit": 18,
+   "format_errors": 2,
+   "context_limit": 29
+  },
+  "mean_calls": 16.54,
+  "timeouts": 7
+ },
+ "vs_floor": {
+  "n": 80,
+  "mine": 29,
+  "theirs": 18,
+  "won": 13,
+  "lost": 2,
+  "mcnemar_p": 0.00738525390625,
+  "holds": true,
+  "won_on": [
+   "blitz-time-control",
+   "call-charges",
+   "chat-mentions",
+   "dice-duel",
+   "elevation-gain",
+   "escape-room-stars",
+   "file-extension",
+   "grid-penalty-drop",
+   "mac-address",
+   "on-call-rota",
+   "rod-heat-flow",
+   "scoreboard-countdown",
+   "tank-gauge"
+  ],
+  "lost_on": [
+   "loyalty-points",
+   "timesheet-rounding"
+  ]
+ },
+ "protocol": {
+  "replies": 1323,
+  "blocks": {
+   "0": 33,
+   "1": 1290,
+   "2+": 0
+  },
+  "two_or_more_share": 0.0,
+  "token_cap": 33,
+  "repeated_commands": {
+   "n": 617,
+   "of": 1290
+  },
+  "test_commands": {
+   "pytest": {
+    "ran": 37,
+    "by_returncode": {
+     "1": 37
+    }
+   },
+   "unittest": {
+    "ran": 325,
+    "by_returncode": {
+     "0": 55,
+     "1": 268,
+     "None": 2
+    }
+   }
+  }
+ },
+ "cost": {
+  "calls_per_exercise": 16.54,
+  "seconds_per_exercise": {
+   "mean": 420.4,
+   "median": 509.8,
+   "exact": true
+  },
+  "reply_tokens_per_exercise": {
+   "mean": 6958.2,
+   "median": 8168.5
+  }
+ },
+ "cracks": [
+  {
+   "cell": "ended on context_limit",
+   "number": 29,
+   "of_failures": 51,
+   "expected": null,
+   "probe": "chars says what filled the requests, replies (kept whole) or outputs; a cap on a kept reply (the arm's cut) or a smaller observation window is the arm",
+   "cost": "CPU first, then an attempt the size of the cell",
+   "exercises": [
+    "cash-rounding",
+    "club-night-host",
+    "column-layout",
+    "compound-units",
+    "crosstable-tiebreak",
+    "env-file",
+    "envelope-budget",
+    "fuel-log",
+    "heading-anchors",
+    "heat-lanes",
+    "heater-control",
+    "hyphenation-patterns",
+    "loyalty-points",
+    "motion-profile",
+    "overtime-pay",
+    "patch-apply",
+    "race-track-bump",
+    "round-robin-fixtures",
+    "seismic-trigger",
+    "shootout-decider",
+    "significant-figures",
+    "skins-carryover",
+    "squash-ladder",
+    "subtitle-shift",
+    "swiss-pairing",
+    "tariff-switching",
+    "timesheet-rounding",
+    "truss-forces",
+    "vault-attempts"
+   ],
+   "commands": {
+    "ran": 475,
+    "distinct": 234
+   },
+   "pytest": {
+    "episodes": 18,
+    "runs": 18
+   },
+   "chars": {
+    "replies": 1197144,
+    "outputs": 1057728
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "ended on step_limit",
+   "number": 18,
+   "of_failures": 51,
+   "expected": null,
+   "probe": "commands ran against distinct says whether these episodes loop; a stop on a repeated command is the cheapest arm",
+   "cost": "CPU first, then an attempt the size of the cell",
+   "exercises": [
+    "beam-reactions",
+    "capture-chain",
+    "caret-notation",
+    "debt-avalanche",
+    "diff-stat",
+    "fare-capping",
+    "fuzzy-finder",
+    "language-negotiation",
+    "line-endings",
+    "points-expiry",
+    "quote-depth",
+    "rummy-go-out",
+    "serve-switch",
+    "shift-coverage",
+    "snake-draft-order",
+    "swinging-door",
+    "utility-split",
+    "vat-receipt"
+   ],
+   "commands": {
+    "ran": 540,
+    "distinct": 201
+   },
+   "pytest": {
+    "episodes": 14,
+    "runs": 14
+   },
+   "chars": {
+    "replies": 617070,
+    "outputs": 733314
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "ended on format_errors",
+   "number": 2,
+   "of_failures": 51,
+   "expected": "most of the episodes (MiniCPM5-2B)",
+   "probe": "read these episodes' replies: two or more blocks is what the arm cuts, none is prose it cannot fix",
+   "cost": "CPU, minutes",
+   "exercises": [
+    "cadence-speed",
+    "rocket-stages"
+   ],
+   "commands": {
+    "ran": 16,
+    "distinct": 13
+   },
+   "pytest": {
+    "episodes": 1,
+    "runs": 1
+   },
+   "chars": {
+    "replies": 100034,
+    "outputs": 11686
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "submitted, tests fail",
+   "number": 2,
+   "of_failures": 51,
+   "expected": null,
+   "probe": "read the submitted patches against the tests' failures",
+   "cost": "CPU, minutes",
+   "exercises": [
+    "banner-line",
+    "text-template"
+   ],
+   "commands": {
+    "ran": 26,
+    "distinct": 17
+   },
+   "pytest": {
+    "episodes": 1,
+    "runs": 1
+   },
+   "chars": {
+    "replies": 46414,
+    "outputs": 63888
+   },
+   "empty_patches": 0,
+   "first_reply_cut": 0
+  }
+ ]
+}

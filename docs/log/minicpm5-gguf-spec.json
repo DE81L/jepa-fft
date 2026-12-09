@@ -1,0 +1,232 @@
+{
+ "what": "MiniCPM5-2B through llama.cpp GGUF against HF transformers nf4 at batch 1, the same 20 tasks, thinking off",
+ "registration": "wall 2, hit 1 (jepa-r4's design, the room 2026-11-09 16:08 UTC; conclusions.md Open walls)",
+ "rule": {
+  "crack_metric": "single-user tokens a second, END TO END (a reply's new tokens over the client's wall for it, prefill in, as latency-b1 counts), against the HF row minicpm5-2b-nf4-b1-sameday's own on the same tasks (the 11-05 probe's 23.7 beside, which predates the CPU cap); the server's decode-only rate beside",
+  "hit_2": "a rate gain of 2.0x or more makes hit 2, pass@1 on the contested tasks, worth its run",
+  "resolution": "20 tasks resolve a rate, not pass@1; same_text and same_code say whether the quant changed the answers",
+  "prompt": "the HF row's chat text tokenized by the HF tokenizer and sent as token ids: the input is id for id the HF row's",
+  "allowance": "n_predict 768, the HF no-think row's (codegen's default)",
+  "speculation": "a speculative cell is read against the plain cell of its quant: greedy verification is exact, so the text should match; the gain over plain is the speculation's; the drafter's COMPLETION tokens a verification step (each step's own token counted, accepted drafts a step beside) against the card's 6.11; under half of it flags a layer-convention mismatch"
+ },
+ "quants": {
+  "q8_0": {
+   "row": "minicpm5-2b-q8-b1",
+   "n": 20,
+   "tok_s_median": 80.283,
+   "hf_tok_s_median": 18.336,
+   "hf_tok_s_1105_probe": 23.7,
+   "decode_only_tok_s_median": 83.002,
+   "gain_over_hf": 4.378,
+   "hit_2_worth_it": true,
+   "seconds_median": 3.372,
+   "hf_seconds_median": 13.936,
+   "new_tokens_median": 270.5,
+   "hf_new_tokens_median": 253.0,
+   "cut": 0,
+   "vram_mib_max": 3123,
+   "same_text": 0,
+   "same_code": 1,
+   "pass": {
+    "n_scored": 20,
+    "gguf": 17,
+    "hf": 16,
+    "same_verdict": 15
+   },
+   "vocab_check": {
+    "gguf": "minicpm5-2b-q8_0.gguf",
+    "texts": 3,
+    "tokenize_equal": 3,
+    "detokenize_equal": 3,
+    "first_mismatch": null,
+    "holds": true
+   },
+   "status": "read"
+  },
+  "Q4_K_M": {
+   "row": "minicpm5-2b-q4km-b1",
+   "n": 20,
+   "tok_s_median": 104.503,
+   "hf_tok_s_median": 18.336,
+   "hf_tok_s_1105_probe": 23.7,
+   "decode_only_tok_s_median": 110.004,
+   "gain_over_hf": 5.699,
+   "hit_2_worth_it": true,
+   "seconds_median": 2.34,
+   "hf_seconds_median": 13.936,
+   "new_tokens_median": 244.0,
+   "hf_new_tokens_median": 253.0,
+   "cut": 0,
+   "vram_mib_max": 2187,
+   "same_text": 0,
+   "same_code": 0,
+   "pass": {
+    "n_scored": 20,
+    "gguf": 17,
+    "hf": 16,
+    "same_verdict": 17
+   },
+   "vocab_check": {
+    "gguf": "minicpm5-2b-Q4_K_M.gguf",
+    "texts": 3,
+    "tokenize_equal": 3,
+    "detokenize_equal": 3,
+    "first_mismatch": null,
+    "holds": true
+   },
+   "status": "read"
+  },
+  "q8_0+ngram-simple": {
+   "status": "not run"
+  },
+  "q8_0+draft-dspark": {
+   "status": "not run"
+  },
+  "Q4_K_M+ngram-simple": {
+   "row": "minicpm5-2b-q4km-ngram-b1",
+   "n": 20,
+   "tok_s_median": 121.172,
+   "hf_tok_s_median": 18.336,
+   "hf_tok_s_1105_probe": 23.7,
+   "decode_only_tok_s_median": 128.474,
+   "gain_over_hf": 6.608,
+   "hit_2_worth_it": true,
+   "seconds_median": 1.976,
+   "hf_seconds_median": 13.936,
+   "new_tokens_median": 244.0,
+   "hf_new_tokens_median": 253.0,
+   "cut": 0,
+   "vram_mib_max": 2187,
+   "same_text": 0,
+   "same_code": 0,
+   "pass": {
+    "n_scored": 20,
+    "gguf": 17,
+    "hf": 16,
+    "same_verdict": 17
+   },
+   "vs_plain": {
+    "n": 20,
+    "same_text": 6,
+    "same_code": 8,
+    "plain_tok_s_median": 104.503,
+    "gain_over_plain": 1.16,
+    "acceptance": 0.2312,
+    "tokens_per_step": 1.486,
+    "accepted_per_step": 0.486,
+    "card_tokens_per_step": 6.11,
+    "far_below_card": true
+   },
+   "vocab_check": {
+    "gguf": "minicpm5-2b-Q4_K_M.gguf",
+    "texts": 3,
+    "tokenize_equal": 3,
+    "detokenize_equal": 3,
+    "first_mismatch": null,
+    "holds": true
+   },
+   "status": "read"
+  },
+  "Q4_K_M+draft-dspark": {
+   "row": "minicpm5-2b-q4km-dspark-b1",
+   "n": 20,
+   "tok_s_median": 179.296,
+   "hf_tok_s_median": 18.336,
+   "hf_tok_s_1105_probe": 23.7,
+   "decode_only_tok_s_median": 200.71,
+   "gain_over_hf": 9.778,
+   "hit_2_worth_it": true,
+   "seconds_median": 1.211,
+   "hf_seconds_median": 13.936,
+   "new_tokens_median": 232.5,
+   "hf_new_tokens_median": 253.0,
+   "cut": 0,
+   "vram_mib_max": 3405,
+   "same_text": 0,
+   "same_code": 0,
+   "pass": {
+    "n_scored": 20,
+    "gguf": 17,
+    "hf": 16,
+    "same_verdict": 17
+   },
+   "vs_plain": {
+    "n": 20,
+    "same_text": 6,
+    "same_code": 10,
+    "plain_tok_s_median": 104.503,
+    "gain_over_plain": 1.716,
+    "acceptance": 0.6582,
+    "tokens_per_step": 5.501,
+    "accepted_per_step": 4.501,
+    "card_tokens_per_step": 6.11,
+    "far_below_card": false
+   },
+   "vocab_check": {
+    "gguf": "minicpm5-2b-Q4_K_M.gguf",
+    "texts": 3,
+    "tokenize_equal": 3,
+    "detokenize_equal": 3,
+    "first_mismatch": null,
+    "holds": true
+   },
+   "status": "read"
+  }
+ },
+ "cracks": [
+  {
+   "cell": "q8_0",
+   "what": "replies whose extracted code differs from the HF row's",
+   "number": 19,
+   "expected": 0,
+   "probe": "diff the pairs; a quant that changes code needs pass@1 read on the 542 before it replaces the HF row",
+   "cost": "CPU; then hit 2"
+  },
+  {
+   "cell": "Q4_K_M",
+   "what": "replies whose extracted code differs from the HF row's",
+   "number": 20,
+   "expected": 0,
+   "probe": "diff the pairs; a quant that changes code needs pass@1 read on the 542 before it replaces the HF row",
+   "cost": "CPU; then hit 2"
+  },
+  {
+   "cell": "Q4_K_M+ngram-simple",
+   "what": "speculation changed the extracted code against the plain cell",
+   "number": 12,
+   "expected": 0,
+   "probe": "greedy verification should be exact: diff the pairs, read the server's sampling flags",
+   "cost": "CPU"
+  },
+  {
+   "cell": "Q4_K_M+ngram-simple",
+   "what": "replies whose extracted code differs from the HF row's",
+   "number": 20,
+   "expected": 0,
+   "probe": "diff the pairs; a quant that changes code needs pass@1 read on the 542 before it replaces the HF row",
+   "cost": "CPU; then hit 2"
+  },
+  {
+   "cell": "Q4_K_M+draft-dspark",
+   "what": "speculation changed the extracted code against the plain cell",
+   "number": 10,
+   "expected": 0,
+   "probe": "greedy verification should be exact: diff the pairs, read the server's sampling flags",
+   "cost": "CPU"
+  },
+  {
+   "cell": "Q4_K_M+draft-dspark",
+   "what": "replies whose extracted code differs from the HF row's",
+   "number": 20,
+   "expected": 0,
+   "probe": "diff the pairs; a quant that changes code needs pass@1 read on the 542 before it replaces the HF row",
+   "cost": "CPU; then hit 2"
+  }
+ ],
+ "verdict": {
+  "best_quant": "Q4_K_M+draft-dspark",
+  "gain_over_hf": 9.778,
+  "hit_2_worth_it": true,
+  "reading": "Q4_K_M+draft-dspark: 179.296 tok/s end to end against 18.336 for minicpm5-2b-nf4-b1-sameday on the same tasks, 9.778x; hit 2 worth its run"
+ }
+}

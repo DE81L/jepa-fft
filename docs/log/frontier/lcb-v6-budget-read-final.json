@@ -1,0 +1,269 @@
+{
+ "what": "the LCB v6 budget row read from the committed replies at 13824 new tokens, both modes, with the registered words applied per mode (docs/plan/lcb-v6-budget-claim.md): a CPU re-read; it re-scores nothing and moves no pass count",
+ "replies": [
+  "docs/log/eval/lcb-v6-minicpm5/replies.jsonl",
+  "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl",
+  "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-think.jsonl"
+ ],
+ "read": "docs/log/frontier/lcb-v6-minicpm5-budget.json",
+ "floor_read": "docs/log/frontier/lcb-v6-minicpm5.json",
+ "sources": {
+  "docs/log/eval/lcb-v6-minicpm5/replies.jsonl": {
+   "sha256": "a0bc5d2e6656184b694fed0ab74a10b302021e56024d39a13c39da49a9af7f67",
+   "bytes": 10785312
+  },
+  "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl": {
+   "sha256": "d32249b5dc61337ac32c22c9693337bf95053900a1869d07172958bf6d599b90",
+   "bytes": 15307033
+  },
+  "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-think.jsonl": {
+   "sha256": "50a4a67ee6a0bc5d47772e2dbd8202cd8ce959a54364d7dcfb96cf7c4f337811",
+   "bytes": 2586996
+  },
+  "docs/log/frontier/lcb-v6-minicpm5-budget.json": {
+   "sha256": "390cc6eaf643111b1ae53517672e3ff70b17a4ff786776e0466e21c0d758688f",
+   "bytes": 180144
+  },
+  "docs/log/frontier/lcb-v6-minicpm5.json": {
+   "sha256": "3f3df23457e32405d2b1335f9242a54dbdce336723160938c6a0059f42779cea",
+   "bytes": 5204
+  }
+ },
+ "the_read_codes_as_its_own_samples_word_them": {
+  "-1": "the worker died or never answered, or the official global timeout killed it (a fault of the scoring path)",
+  "-2": "wrong answer: a line that differs, a mismatched number of lines, or a call whose result is not the expected one",
+  "-3": "time limit exceeded: a test ran past its alarm",
+  "-4": "runtime error: the code raised, did not parse, or lacks the function the task names",
+  "-5": "the runner itself raised around a test (a fault of the scoring path)"
+ },
+ "probe_budget_tokens": 16384,
+ "modes": {
+  "no-think": {
+   "n": 1055,
+   "passed": 485,
+   "pass@1": 45.97,
+   "bootstrap95": [
+    42.94,
+    49.0
+   ],
+   "read_errors": {
+    "-4": 224,
+    "-3": 38,
+    "-2": 308
+   },
+   "budget_tokens": [
+    2048,
+    13824
+   ],
+   "by_budget": {
+    "2048": {
+     "rows": 700,
+     "finish": {
+      "stop": 700
+     },
+     "cut": 0,
+     "cut_share": 0.0
+    },
+    "13824": {
+     "rows": 355,
+     "finish": {
+      "length": 187,
+      "stop": 168
+     },
+     "cut": 187,
+     "cut_share": 52.68
+    }
+   },
+   "finish": {
+    "length": 187,
+    "stop": 868
+   },
+   "cut": {
+    "rows": 187,
+    "share": 17.73,
+    "with_code": 5,
+    "code_parses": 4
+   },
+   "finished": {
+    "rows": 868,
+    "passed_lo": 481,
+    "passed_hi": 485,
+    "share_lo": 55.41,
+    "share_hi": 55.88
+   },
+   "if_every_cut_reply_passed": 63.7,
+   "completion_tokens": {
+    "median": 480,
+    "p75": 4049,
+    "p90": 13824
+   },
+   "reasoning_chars": {
+    "median": 0,
+    "p90": 0,
+    "zero": 1055
+   },
+   "decode_tok_s": {
+    "median": 159.35641656128095
+   },
+   "redone": {
+    "rows": 355,
+    "budget_tokens": [
+     13824
+    ],
+    "gain_over_floor": 51,
+    "finished": {
+     "rows": 168,
+     "passed_lo": 47,
+     "passed_hi": 51,
+     "share_lo": 27.98,
+     "share_hi": 30.36
+    },
+    "cut_again": {
+     "rows": 187,
+     "share": 52.68,
+     "with_code": 5,
+     "code_parses": 4
+    }
+   },
+   "words": {
+    "covers_the_card": false,
+    "wholly_above_the_floor": true,
+    "floor_pass@1": 41.14,
+    "still_cut_share": 17.73,
+    "card": "our harness reads the model lower than OpenBMB's internal repro at a budget of 13824, with 17.73% of its replies still cut at that budget",
+    "budget": "the budget was part of the gap"
+   }
+  },
+  "think": {
+   "n": 1055,
+   "passed": 630,
+   "pass@1": 59.72,
+   "bootstrap95": [
+    56.68,
+    62.75
+   ],
+   "read_errors": {
+    "-4": 385,
+    "-3": 8,
+    "-2": 32
+   },
+   "budget_tokens": [
+    4096,
+    13824
+   ],
+   "by_budget": {
+    "4096": {
+     "rows": 398,
+     "finish": {
+      "stop": 398
+     },
+     "cut": 0,
+     "cut_share": 0.0
+    },
+    "13824": {
+     "rows": 657,
+     "finish": {
+      "length": 375,
+      "stop": 282
+     },
+     "cut": 375,
+     "cut_share": 57.08
+    }
+   },
+   "finish": {
+    "length": 375,
+    "stop": 680
+   },
+   "cut": {
+    "rows": 375,
+    "share": 35.55,
+    "with_code": 0,
+    "code_parses": 0
+   },
+   "finished": {
+    "rows": 680,
+    "passed_lo": 630,
+    "passed_hi": 630,
+    "share_lo": 92.65,
+    "share_hi": 92.65
+   },
+   "if_every_cut_reply_passed": 95.26,
+   "completion_tokens": {
+    "median": 6638,
+    "p75": 13824,
+    "p90": 13824
+   },
+   "reasoning_chars": {
+    "median": 20473,
+    "p90": 51761,
+    "zero": 0
+   },
+   "decode_tok_s": {
+    "median": 153.86601324515524
+   },
+   "redone": {
+    "rows": 657,
+    "budget_tokens": [
+     13824
+    ],
+    "gain_over_floor": 242,
+    "finished": {
+     "rows": 282,
+     "passed_lo": 242,
+     "passed_hi": 242,
+     "share_lo": 85.82,
+     "share_hi": 85.82
+    },
+    "cut_again": {
+     "rows": 375,
+     "share": 57.08,
+     "with_code": 0,
+     "code_parses": 0
+    }
+   },
+   "words": {
+    "covers_the_card": false,
+    "wholly_above_the_floor": true,
+    "floor_pass@1": 36.78,
+    "still_cut_share": 35.55,
+    "card": "our harness reads the model lower than OpenBMB's internal repro at a budget of 13824, with 35.55% of its replies still cut at that budget",
+    "budget": "the budget was part of the gap"
+   }
+  }
+ },
+ "cracks": [
+  {
+   "cell": "no-think, the 355 replies decoded again at 13824 tokens",
+   "number": "187 of 355 (52.68%) stopped again at the larger budget (5 of them hold code, 4 code that parses); 168 finished, of which 47 to 51 passed; the row gained 51 passes over the floor",
+   "expected": "a reply that still cannot end at several times the budget is the model's own: it goes on writing without closing an answer, and each enlargement moves fewer of them",
+   "cheapest_probe": "no GPU: read the 187 rows on disk for what the tokens went into (code fences, repeated blocks, loops); count them before buying more budget",
+   "cost": "CPU, minutes"
+  },
+  {
+   "cell": "think, the 657 replies decoded again at 13824 tokens",
+   "number": "375 of 657 (57.08%) stopped again at the larger budget (0 of them hold code, 0 code that parses); 282 finished, of which 242 to 242 passed; the row gained 242 passes over the floor",
+   "expected": "a reply that still cannot end at several times the budget is the model's own: it goes on writing without closing an answer, and each enlargement moves fewer of them",
+   "cheapest_probe": "no GPU: read the 375 rows on disk for what the tokens went into (code fences, repeated blocks, loops); count them before buying more budget",
+   "cost": "CPU, minutes"
+  }
+ ],
+ "card_claim": 69.1,
+ "clauses": {
+  "contamination": "Release_v6's problems date 2023-05 to 2025-04; MiniCPM5's cutoff is not published. This row measures the model on LCB v6 as the field measures it: it is not contamination-free evidence of capability, and the clause travels with every statement of these numbers.",
+  "not_available": "any comparison word against a named model, any frontier comparison, any pooled number, any contamination-free wording, anything about stability beyond this one run"
+ },
+ "reply_files_as_recorded": [
+  {
+   "file": "docs/log/eval/lcb-v6-minicpm5/replies.jsonl",
+   "rows": 2110
+  },
+  {
+   "file": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-no-think.jsonl",
+   "rows": 355
+  },
+  {
+   "file": "docs/log/eval/lcb-v6-minicpm5/replies-budget13824-think.jsonl",
+   "rows": 657
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "what": "LiveCodeBench release_v6, independent sub-4B row (docs/plan/frontier-benchmarks.md section 2)",
+ "model": {
+  "base": "OpenBMB/MiniCPM5-2B",
+  "runtime": "llama.cpp q8_0 + DSpark (decision 119)",
+  "gguf": "runs/minicpm5-gguf/minicpm5-2b-q8_0.gguf",
+  "spec": "draft-dspark"
+ },
+ "data": {
+  "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "official_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "release": "release_v6",
+  "problems": 1055,
+  "window": [
+   "2023-05-01",
+   "2025-04-30"
+  ],
+  "parts": {
+   "test.jsonl": "2bd02b38beb48e8c46b5b9987095d999ff38cd8efc255ea5d58974317c48f63f",
+   "test2.jsonl": "095df7c5daf15f882c51a9deb84085cff1e073495a5dbcf95015a564d485f3a3",
+   "test3.jsonl": "28ed26cc83363ce3f1fe2d5fad9f8393077beb1907b167a31bd3b32f80801b79",
+   "test4.jsonl": "d711138ddaebfcf5f8ec6a4283ee677298c0f5c5d374a235af92aaf0584510da",
+   "test5.jsonl": "7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214",
+   "test6.jsonl": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5"
+  }
+ },
+ "decoding": {
+  "temperature": 0,
+  "top_p": 1,
+  "greedy": true,
+  "max_new_tokens": {
+   "no-think": 2048,
+   "think": 4096
+  },
+  "extraction": "official extract_code: the last two ``` fences",
+  "test_timeout_s": 6
+ },
+ "card_claim": {
+  "model": "MiniCPM5-2B",
+  "benchmark": "LCB v6",
+  "pass@1": 69.1,
+  "source": "the card's internal OpenBMB repro, harness undisclosed"
+ },
+ "scorer_validation": {
+  "basis": "the official evalplus 0.3.1 cross-check (jepa-frontier, bench-frontier ae750fd7, announced in the room 2026-11-26 01:15 UTC): the official pipeline re-scored the house greedy row's replies, 541/542 per-task agreement, MBPP+ identical on 378/378",
+  "note": "that cross-check validates the house extraction-and-scoring approach on the evalplus sets; this run's scorer is an independent official mirror of LiveCodeBench's own testing_util at the commit in third_party/livecodebench/NOTICE, and its own controls are the mirrored semantics plus this file's stated timeouts"
+ },
+ "modes": {
+  "no-think": {
+   "n": 1055,
+   "passed": 434,
+   "pass@1": 41.14,
+   "bootstrap95": [
+    38.1,
+    44.08
+   ],
+   "cells": {
+    "difficulty": {
+     "easy": {
+      "n": 322,
+      "pass@1": 78.26
+     },
+     "hard": {
+      "n": 350,
+      "pass@1": 6.57
+     },
+     "medium": {
+      "n": 383,
+      "pass@1": 41.51
+     }
+    },
+    "platform": {
+     "atcoder": {
+      "n": 602,
+      "pass@1": 41.86
+     },
+     "codeforces": {
+      "n": 9,
+      "pass@1": 33.33
+     },
+     "leetcode": {
+      "n": 444,
+      "pass@1": 40.32
+     }
+    },
+    "site_window_2023-12_2025-05": {
+     "n": 769,
+     "pass@1": 36.93
+    }
+   },
+   "errors": {
+    "-4": 377,
+    "-3": 25,
+    "-2": 219
+   }
+  },
+  "think": {
+   "n": 1055,
+   "passed": 388,
+   "pass@1": 36.78,
+   "bootstrap95": [
+    33.93,
+    39.72
+   ],
+   "cells": {
+    "difficulty": {
+     "easy": {
+      "n": 322,
+      "pass@1": 84.78
+     },
+     "hard": {
+      "n": 350,
+      "pass@1": 3.71
+     },
+     "medium": {
+      "n": 383,
+      "pass@1": 26.63
+     }
+    },
+    "platform": {
+     "atcoder": {
+      "n": 602,
+      "pass@1": 37.87
+     },
+     "codeforces": {
+      "n": 9,
+      "pass@1": 22.22
+     },
+     "leetcode": {
+      "n": 444,
+      "pass@1": 35.59
+     }
+    },
+    "site_window_2023-12_2025-05": {
+     "n": 769,
+     "pass@1": 34.72
+    }
+   },
+   "errors": {
+    "-4": 657,
+    "-3": 1,
+    "-2": 9
+   }
+  }
+ },
+ "cracks": [],
+ "failure_samples": [
+  {
+   "question_id": "1873_A",
+   "mode": "no-think",
+   "metadata": {
+    "output": "YES\nNO\nYES\nYES\nNO\nYES",
+    "inputs": "6\nabc\nacb\nbac\nbca\ncab\ncba\n",
+    "expected": "YES\nYES\nYES\nNO\nNO\nYES\n",
+    "error_code": -2,
+    "error_message": "Wrong answer at output_line_idx=1: NO != YES"
+   },
+   "results": [
+    -2
+   ]
+  },
+  {
+   "question_id": "1873_D",
+   "mode": "think",
+   "metadata": {
+    "error_code": -4,
+    "error_message": "Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+   },
+   "results": [
+    -4
+   ]
+  },
+  {
+   "question_id": "1883_B",
+   "mode": "no-think",
+   "metadata": {
+    "output": "YES\nNO\nYES\nYES\nYES\nYES\nNO\nNO\nYES\nNO\nYES\nYES\nNO\nYES",
+    "inputs": "14\n1 0\na\n2 0\nab\n2 1\nba\n3 1\nabb\n3 2\nabc\n6 2\nbacacd\n6 2\nfagbza\n6 2\nzwaafa\n7 2\ntaagaak\n14 3\nttrraakkttoorr\n5 3\ndebdb\n5 4\necadc\n5 3\ndebca\n5 3\nabaac\n",
+    "expected": "YES\nNO\nYES\nYES\nYES\nYES\nNO\nNO\nYES\nYES\nYES\nYES\nNO\nYES\n",
+    "error_code": -2,
+    "error_message": "Wrong answer at output_line_idx=9: NO != YES"
+   },
+   "results": [
+    -2
+   ]
+  },
+  {
+   "question_id": "1883_B",
+   "mode": "think",
+   "metadata": {
+    "error_code": -4,
+    "error_message": "Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+   },
+   "results": [
+    -4
+   ]
+  },
+  {
+   "question_id": "1883_C",
+   "mode": "no-think",
+   "metadata": {
+    "error_code": -4,
+    "error_message": "Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+   },
+   "results": [
+    -4
+   ]
+  }
+ ]
+}

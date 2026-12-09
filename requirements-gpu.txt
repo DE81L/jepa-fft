@@ -1,0 +1,40 @@
+# What model code needs beyond numpy, on the machine with the GPU.
+#
+# Installed through the relay with `python3 tools/relay/jobctl.py run setup-env`, which runs
+# `.venv/bin/python -m pip install -r requirements-gpu.txt` on the laptop. Check what is already
+# there first: `python3 tools/relay/jobctl.py run env`.
+#
+# torch is deliberately NOT listed. Its wheel depends on the machine's CUDA version and comes
+# from PyTorch's own index, not PyPI (see README.md, "Quick start"):
+#   .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cu121
+# Install it that way BEFORE this file. With a working torch already present pip leaves it
+# alone; with none, the packages below would pull whatever default wheel PyPI has.
+# transformers pinned 2026-10-24: the reader/thinking-budget stack and every committed GPU result
+# (A46, A50, A55, A58, A56...) was validated on 5.16.1. The drive-rebuild venv took the unpinned
+# latest (5.20.2), which regressed thinking-budget generation -- A60b's arithmetic control
+# ("What is 17 * 23?") looped and the budget closed no block (job 20261024-205056-e8a0 step 1).
+# QuantizedCache worked on 5.20.2; the break is generation. Pin back for comparable, validated runs.
+transformers==5.16.1
+sentence-transformers
+safetensors
+# Row A15 (`scripts/bench_general.py`, 2026-09-20): MMLU, ARC-Challenge, HellaSwag and GSM8K
+# subsets come through the datasets library; the script says exactly this if it is missing.
+datasets
+# Row A46 (`scripts/a46_bakeoff.py`, 2026-10-04): the NF4 arms are quantised at load by
+# bitsandbytes, compute in bf16. 0.50.2 is the version docs/research/25-agency.md 9.3 read: one
+# py3-none wheel for Python up to 3.14, torch>=2.4,<3, a CUDA 12.6 library with sm_86 code.
+bitsandbytes==0.50.2
+# Row A46's pilot (2026-10-05) stopped at load: transformers refuses `device_map` (which the NF4
+# arms need, and which the loader uses for every arm) without accelerate. It is a pure-Python wheel.
+accelerate
+# Row A60b (`scripts/a60b_kv_window.py`, 2026-10-11): the int4 KV cache is transformers' QuantizedCache on the quanto
+# backend; transformers 5.16.1 takes optimum-quanto above 0.2.5. A py3-none wheel (torch>=2.6, ninja, numpy,
+# safetensors, huggingface_hub). Its CUDA kernels compile on first use, which A60b never triggers: it unpacks in torch.
+optimum-quanto==0.2.7
+# Row A59 (`scripts/a59_vending.py`, 2026-10-11): the model agent checks each call's arguments as Vending-Bench's MCP
+# server does before its engine sees them -- mcp's low-level server runs jsonschema against the tool's input schema,
+# then fastmcp runs pydantic against the server function's signature. These are the versions that server resolved on
+# the benchmark's commit date (third_party/vending_bench/a59_tool_schemas.json, "packages"), and the harness refuses
+# others. Both are wheels for Python 3.14 (pydantic-core and jsonschema's rpds-py are compiled ones).
+jsonschema==4.26.0
+pydantic==2.13.5

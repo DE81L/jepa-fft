@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""editfile FILE, with the old text, a line of exactly =======, and the new text on its input:
+
+    editfile solution.py <<'EOF'
+    def area(w, h):
+        return w + h
+    =======
+    def area(w, h):
+        return w * h
+    EOF
+
+The agent's exact edit (wall 2's tools arm, Claude Code's Edit): the old text must occur in the file exactly once, or
+nothing is written and the reason is said. On success the changed lines are shown with their numbers. Only the part
+that changes is written, so a fix does not rewrite, and re-break, the rest of the file."""
+import sys
+
+MARK = "======="
+
+
+def main(argv):
+    if len(argv) != 1:
+        print("usage: editfile FILE <<'EOF'\\n<old text>\\n=======\\n<new text>\\nEOF")
+        return 2
+    path = argv[0]
+    lines = sys.stdin.read().split("\n")
+    if MARK not in lines:
+        print(f"editfile: no line of exactly {MARK} between the old text and the new; nothing written")
+        return 1
+    cut = lines.index(MARK)
+    old, new = "\n".join(lines[:cut]), "\n".join(lines[cut + 1:])
+    if new.endswith("\n") or (lines and lines[-1] == ""):
+        new = new.rstrip("\n")
+    if not old.strip():
+        print("editfile: the old text is empty; to create a file, write it with cat <<'EOF' > FILE")
+        return 1
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError as exc:
+        print(f"editfile: {exc}")
+        return 1
+    count = text.count(old)
+    if count != 1:
+        where = "not found" if count == 0 else f"found {count} times; add lines around it so it is unique"
+        print(f"editfile: the old text was {where} in {path}; nothing written")
+        return 1
+    at = text[: text.index(old)].count("\n") + 1
+    text = text.replace(old, new, 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    shown = text.split("\n")
+    end = at + new.count("\n")
+    for i in range(max(1, at - 1), min(len(shown), end + 1) + 1):
+        print(f"{i:5d}  {shown[i - 1]}")
+    print(f"[edited {path}: lines {at}-{end}]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

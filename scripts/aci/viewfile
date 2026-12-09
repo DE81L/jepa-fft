@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""viewfile FILE [START [END]]: a file's lines with their numbers, START to END (default the first 100), and how many
+lines the file has. The agent's ranged read (wall 2's tools arm, Claude Code's Read): it shows the part it needs and
+not the whole file."""
+import sys
+
+
+def main(argv):
+    if not argv or len(argv) > 3:
+        print("usage: viewfile FILE [START [END]]")
+        return 2
+    try:
+        lines = open(argv[0], encoding="utf-8", errors="replace").read().splitlines()
+    except OSError as exc:
+        print(f"viewfile: {exc}")
+        return 1
+    start = int(argv[1]) if len(argv) > 1 else 1
+    end = int(argv[2]) if len(argv) > 2 else start + 99
+    start, end = max(1, start), min(len(lines), end)
+    for i in range(start, end + 1):
+        print(f"{i:5d}  {lines[i - 1]}")
+    print(f"[{argv[0]}: lines {start}-{end} of {len(lines)}]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

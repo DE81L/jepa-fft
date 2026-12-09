@@ -1,0 +1,88 @@
+{
+ "what": "the row 'think, closed at the budget': the plain think row at 13,824 with every reply still thinking closed with the bridge's early-stop text and answered within 768, merged from the artefacts on disk",
+ "registration": "docs/plan/wall3-close-claim.md (the spend)",
+ "sources": {
+  "docs/log/frontier/lcb-v6-minicpm5-budget.json": {
+   "sha256": "390cc6eaf643111b1ae53517672e3ff70b17a4ff786776e0466e21c0d758688f",
+   "bytes": 180144
+  },
+  "docs/log/frontier/wall3-close-all-tasks.json": {
+   "sha256": "1607bd5a03161003ec579d321a4832de20ea415b350882a5951442845a6ac1f9",
+   "bytes": 5003
+  },
+  "docs/log/frontier/wall3-close-full-score.json": {
+   "sha256": "914a6f09cf0fafeddc134861ad49c73cfb645f757f88607cfd87dfca024f4db0",
+   "bytes": 7485
+  },
+  "docs/log/frontier/wall3-close-full-read.json": {
+   "sha256": "1e0ab57a48f20dd1761a2debffb9241e02047be7259090391226337331574a07",
+   "bytes": 2439
+  }
+ },
+ "controls": [
+  {
+   "control": "the plain row is whole",
+   "holds": true,
+   "detail": "1055 tasks"
+  },
+  {
+   "control": "the closed half is the registered set, inside the plain row",
+   "holds": true,
+   "detail": "375 ids"
+  },
+  {
+   "control": "the plain row passes none of the closed half (its floor)",
+   "holds": true,
+   "detail": "0 of the closed half pass without the close"
+  },
+  {
+   "control": "every closed reply is scored, none a fault",
+   "holds": true,
+   "detail": "375 of 375 scored"
+  },
+  {
+   "control": "the full close's own controls hold",
+   "holds": true,
+   "detail": "5 controls"
+  },
+  {
+   "control": "the full close's bar is met (the closed replies' lower bound above 0.10)",
+   "holds": true,
+   "detail": "met: True"
+  }
+ ],
+ "controls_hold": true,
+ "n": 1055,
+ "plain": {
+  "passed": 630,
+  "pass@1": 59.72
+ },
+ "finished_half": {
+  "rows": 680,
+  "passed": 630
+ },
+ "closed_half": {
+  "rows": 375,
+  "passed": 143,
+  "share": 0.3813,
+  "bootstrap95": [
+   0.3333,
+   0.4293
+  ]
+ },
+ "row": {
+  "passed": 773,
+  "pass@1": 73.27,
+  "bootstrap95": [
+   70.62,
+   75.92
+  ]
+ },
+ "against_plain": {
+  "won": 143,
+  "lost": 0,
+  "mcnemar_p": 1.793662034335766e-43
+ },
+ "is_row": true,
+ "verdict": "with the thinking closed at the budget, the think row at 13,824 reads 73.27 [70.62, 75.92]: the closed replies pass 143 of 375 [33.33, 42.93], the 680 that ended unchanged; the closed row passes more tasks than the plain think row (won 143, lost 0; exact McNemar p 1.8e-43)"
+}

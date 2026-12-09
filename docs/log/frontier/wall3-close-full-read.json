@@ -1,0 +1,106 @@
+{
+ "what": "wall 3's budget close read: the think replies still thinking at the budget, closed and answered, scored by the harness's scorer (an attempt at its size; never a row)",
+ "registration": "docs/plan/wall3-close-claim.md",
+ "mode": "think-close",
+ "smoke": false,
+ "sample": {
+  "n": 375,
+  "of": 375,
+  "seed": 20261128
+ },
+ "decode": {
+  "think_budget": 13824,
+  "answer_tokens": 768,
+  "greedy": true
+ },
+ "controls": [
+  {
+   "control": "the rows are the registered sample, whole",
+   "holds": true,
+   "detail": "375 rows for 375 chosen"
+  },
+  {
+   "control": "the prompt is the harness's: its token count equals the committed row's",
+   "holds": true,
+   "detail": "375 of 375 equal"
+  },
+  {
+   "control": "the close was prefill: the answer's prompt is the prompt, the thought and the close together",
+   "holds": true,
+   "detail": "375 of 375 equal ([] off)"
+  },
+  {
+   "control": "every sampled row was scored",
+   "holds": true,
+   "detail": "375 of 375"
+  },
+  {
+   "control": "not every verdict is a scoring error",
+   "holds": true,
+   "detail": "0 errors of 375"
+  }
+ ],
+ "controls_hold": true,
+ "outcomes": {
+  "closed_by_itself": 80,
+  "cut": 295
+ },
+ "closed_by_itself": {
+  "rows": 80,
+  "passed": 63
+ },
+ "closed": {
+  "k": 80,
+  "n": 295,
+  "share": 0.2712,
+  "two_sided95": [
+   22.13,
+   32.57
+  ],
+  "one_sided95_lower": 22.88
+ },
+ "closed_that_answered": {
+  "k": 140,
+  "n": 295,
+  "share": 0.4746,
+  "two_sided95": [
+   41.64,
+   53.33
+  ],
+  "one_sided95_lower": 42.54
+ },
+ "closed_with_code": {
+  "k": 150,
+  "n": 295,
+  "share": 0.5085,
+  "two_sided95": [
+   44.99,
+   56.69
+  ],
+  "one_sided95_lower": 45.9
+ },
+ "bar": {
+  "one_sided95_lower_above": 0.1,
+  "met": true
+ },
+ "verdict": "a crack: with the thinking closed at the budget, 80 of 295 replies that were still thinking ended as answers that pass (one-sided 95% lower bound 22.88); projected on the 375 cut think replies, about 101.7 passes and 9.64 points of the think row",
+ "reference": {
+  "finished_think_pass_share": 92.65,
+  "what": "the think replies that ended at 13,824 (lcb-v6-budget-read-final.json)"
+ },
+ "floor": {
+  "passed": 0,
+  "what": "the cut replies pass nothing today"
+ },
+ "ceiling": {
+  "passed": 295,
+  "what": "every closed reply passes"
+ },
+ "speed": {
+  "think_tok_s_median": 126.96760871035457,
+  "think_seconds_median": 107.661,
+  "answer_seconds_median": 9.254,
+  "seconds_total": 40004.3
+ },
+ "cracks": []
+}

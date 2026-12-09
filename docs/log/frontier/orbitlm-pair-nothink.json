@@ -1,0 +1,162 @@
+{
+ "what": "two rows of the board task by task under one scorer: minicpm5-2b-nf4 (ours) against orbitlm-18b-nf4, per set first and then the pool, with the registered words",
+ "rows": {
+  "ours": {
+   "name": "minicpm5-2b-nf4",
+   "spec": "hf:openbmb/MiniCPM5-2B (nf4)",
+   "flag": null,
+   "bar": {
+    "humanevalplus": {
+     "pass@1": 0.7866,
+     "lo": 0.7195,
+     "hi": 0.8476,
+     "n": 164
+    },
+    "mbppplus": {
+     "pass@1": 0.619,
+     "lo": 0.5714,
+     "hi": 0.6693,
+     "n": 378
+    }
+   },
+   "decode": {
+    "thinking": [
+     "off"
+    ],
+    "nf4": [
+     true
+    ],
+    "models": [
+     "openbmb/MiniCPM5-2B"
+    ],
+    "most_new_tokens_in_a_reply": 768,
+    "rows": 542
+   },
+   "score": "docs/log/eval/minicpm5-2b-nf4/standard.json"
+  },
+  "theirs": {
+   "name": "orbitlm-18b-nf4",
+   "spec": "hf:ai-forever/OrbitLM-1.8B-Thinking (nf4)",
+   "flag": null,
+   "bar": {
+    "humanevalplus": {
+     "pass@1": 0.5305,
+     "lo": 0.4512,
+     "hi": 0.6037,
+     "n": 164
+    },
+    "mbppplus": {
+     "pass@1": 0.4339,
+     "lo": 0.381,
+     "hi": 0.4815,
+     "n": 378
+    }
+   },
+   "decode": {
+    "thinking": [
+     "off"
+    ],
+    "nf4": [
+     true
+    ],
+    "models": [
+     "ai-forever/OrbitLM-1.8B-Thinking"
+    ],
+    "most_new_tokens_in_a_reply": 768,
+    "rows": 542
+   },
+   "score": "docs/log/eval/orbitlm-18b-nf4/standard.json"
+  }
+ },
+ "controls": [
+  {
+   "control": "both rows are no-think",
+   "holds": true,
+   "detail": "ours ['off'], theirs ['off']"
+  },
+  {
+   "control": "both rows are nf4 (matched precision)",
+   "holds": true,
+   "detail": "ours [True], theirs [True]"
+  },
+  {
+   "control": "two different models",
+   "holds": true,
+   "detail": "ours ['openbmb/MiniCPM5-2B'], theirs ['ai-forever/OrbitLM-1.8B-Thinking']"
+  },
+  {
+   "control": "no reply ran past the board's allowance of 768",
+   "holds": true,
+   "detail": "ours 768, theirs 768"
+  },
+  {
+   "control": "humanevalplus: both rows answered the same tasks",
+   "holds": true,
+   "detail": "0 task ids differ"
+  },
+  {
+   "control": "mbppplus: both rows answered the same tasks",
+   "holds": true,
+   "detail": "0 task ids differ"
+  }
+ ],
+ "cells": {
+  "humanevalplus": {
+   "n": 164,
+   "ours_passed": 129,
+   "theirs_passed": 87,
+   "won": 49,
+   "lost": 7,
+   "mcnemar_p": 7.455210310203242e-09,
+   "direction": 1,
+   "word": "ours passes more tasks than orbitlm-18b-nf4 under one harness"
+  },
+  "mbppplus": {
+   "n": 378,
+   "ours_passed": 234,
+   "theirs_passed": 164,
+   "won": 91,
+   "lost": 21,
+   "mcnemar_p": 1.419861081655098e-11,
+   "direction": 1,
+   "word": "ours passes more tasks than orbitlm-18b-nf4 under one harness"
+  },
+  "pooled": {
+   "won": 140,
+   "lost": 28,
+   "n": 542,
+   "ours_passed": 363,
+   "theirs_passed": 251,
+   "mcnemar_p": 4.0947447895527606e-19,
+   "direction": 1,
+   "word": "ours passes more tasks than orbitlm-18b-nf4 under one harness",
+   "said": "ours passes more tasks than orbitlm-18b-nf4 under one harness"
+  }
+ },
+ "carried": {
+  "batch": {
+   "ours": [
+    "4"
+   ],
+   "theirs": [
+    "2"
+   ]
+  },
+  "allowance": 768,
+  "by_design": {
+   "prompt_prefix": "the comparand's prompts open with <|endoftext|>, as its card says its training did; ours do not (scripts/codegen.py PREFIX)",
+   "not_this_row": "the comparand's published numbers are sampled at 0.6 with a 16K-token reasoning budget and forced closing: they sit beside this read, never in it"
+  },
+  "clauses": {
+   "public_tasks": "HumanEval+ and MBPP+ have been public since 2021: a row shows what a model does on these tasks under this harness, not general coding skill",
+   "stability": "one run each: nothing here says what a second run would read"
+  }
+ },
+ "floor": {
+  "p": 1.0,
+  "what": "no discordant task: the same tasks pass"
+ },
+ "ceiling": {
+  "what": "every discordant task won: the pool's word at p = 2^-n"
+ }
+}

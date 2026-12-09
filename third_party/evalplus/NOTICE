@@ -1,0 +1,53 @@
+EvalPlus public leaderboard results, vendored as the external frontier reference for the
+benchmark goal (the user's steer of 2026-11-25: beat the small models' coding results
+without cheating).
+
+Source: https://raw.githubusercontent.com/evalplus/evalplus.github.io/main/results.json
+(blob 21a54c1ea717f1f0d6b66a9a737e76a86d35f0e3 on main), fetched 2026-11-25,
+sha256 e6837dc3b94f32cb1da0ced012e52edc4a722007b684df5b63da029bbd3b46d2.
+The leaderboard page (https://evalplus.github.io/leaderboard.html) and its notes are the
+Gorilla-team EvalPlus project's (NeurIPS'23), and the file is theirs; it is committed here
+verbatim and unchanged so every gap read cites a frozen copy, the same way bfcl is vendored.
+
+Why vendored: the board page is JS-rendered and unreadable from scripts, and the file is the
+board itself. Its caveats travel with it: rows are greedy pass@1 ranked by the site; its
+MBPP/MBPP+ use 399 hand-verified tasks where this repo's own board scores MBPP+ n=378, so
+cross-board MBPP+ point estimates are a tenth of a point apart in the best case; and the
+board's newest row is 2024-era (no Qwen3.x, no MiniCPM5), which is why the 2025-2026 model
+cards are read separately by the same goal's research notes.
+
+The showcase's data (`tools/fftweb/showcase.json`, 2026-11-26) also carries the task prompts and canonical
+solutions of the two EvalPlus release files, copied unchanged from what the official scorer (evalplus 0.3.1)
+cached for the cross-check: HumanEvalPlus-v0.1.10 (164 tasks) and MbppPlus-v0.2.0 (378 tasks), each named in
+the file with its sha256. HumanEval is OpenAI's and MBPP is Google's (Austin et al., 2021); the EvalPlus inputs
+and tooling are the Gorilla team's. The hidden inputs are not copied as such: what a failed reply's "Where it
+failed" line shows is the assertion it tripped, in the last 400 characters of the scorer's output for it.
+
+MBPP (https://github.com/google-research-datasets/mbpp) is released under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/): attribution to its authors is the licence's condition, given
+above and in the dataset's own citation.
+
+HumanEval (https://github.com/openai/human-eval) is released under the MIT licence, whose notice is reproduced
+here as its terms ask:
+
+    MIT License
+
+    Copyright (c) 2021 OpenAI
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.

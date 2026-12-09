@@ -1,0 +1,63 @@
+{
+ "rule": "decision 48's bar E as registered (a55_eval.bar_e): validity first (a valid judging, F at most 0.10, Co at least 0.85 or E1 restated as Co - 0.15), then E1 and E2 each at least 0.7",
+ "arm": "P5",
+ "valid": true,
+ "E1": {
+  "value": 0.7586,
+  "lo": 0.6667,
+  "hi": 0.8391,
+  "n": 87
+ },
+ "E2": {
+  "value": 0.9,
+  "lo": 0.555,
+  "hi": 0.9975,
+  "n": 10
+ },
+ "floor": {
+  "arm": "F5",
+  "value": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "n": 87
+ },
+ "ceiling": {
+  "arm": "Co",
+  "value": 0.8621,
+  "lo": 0.7816,
+  "hi": 0.931,
+  "n": 87
+ },
+ "registered": {
+  "E1": {
+   "value": 0.7586,
+   "bar": 0.7,
+   "holds": true,
+   "restated": false
+  },
+  "E2": {
+   "value": 0.9,
+   "bar": 0.7,
+   "holds": true
+  },
+  "holds": true,
+  "valid": true,
+  "why": null,
+  "judging_void": false,
+  "F": 0.0,
+  "Co": 0.8621,
+  "guards": null
+ },
+ "R3": {
+  "E1": 0.7816,
+  "E2": 0.8
+ },
+ "within_margin_of_R3": true,
+ "paired_with_R3": {
+  "n": 87,
+  "only_P5": 2,
+  "only_R3": 4,
+  "mcnemar_p": 0.688
+ },
+ "holds": true
+}

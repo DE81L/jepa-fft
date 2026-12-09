@@ -1,0 +1,12 @@
+# Runtime for benchmarks, harness and tools (CPU-only, runs on the VPS).
+numpy>=1.26
+pytest>=7
+
+# Model code (in .venv). Install torch for your CUDA version from pytorch.org, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# torch is deliberately not pinned here so the VPS does not pull it in.
+# M5 (real English) additionally needs the pretrained sentence encoder:
+#   pip install sentence-transformers
+# The first run downloads sentence-transformers/all-MiniLM-L6-v2 (about 90 MB).
+# Row A59's checks and model agent need jsonschema==4.26.0 and pydantic==2.13.5 in .venv (requirements-gpu.txt says
+# why); on this VPS: uv pip install --python .venv/bin/python jsonschema==4.26.0 pydantic==2.13.5

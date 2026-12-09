@@ -1,0 +1,40 @@
+LiveCodeBench release_v6, the external frontier benchmark for the goal of beating the small
+models' coding results independently (the user's steer of 2026-11-25); vendored here as a
+pinned fetch manifest, not as data, so every read cites frozen bytes.
+
+Source: Hugging Face dataset livecodebench/code_generation_lite at revision
+0fe84c3912ea0c4d4a78037083943e8f0c4dd505 (fetched 2026-11-25). Release_v6 is the official
+loader's ALLOWED_FILES["release_v6"]: the six parts test.jsonl, test2.jsonl, test3.jsonl,
+test4.jsonl, test5.jsonl, test6.jsonl read in that order (the HF loading script
+code_generation_lite.py in the same revision), 1055 problems, contest dates
+2023-05-01..2025-04-30. Sizes and sha256 per part are in release_v6.sha256 beside this
+NOTICE; test6.jsonl's sha256 was verified against a full download on 2026-11-25.
+
+Why a manifest and not the files: the six parts are ~4.4 GB raw and their content is mostly
+pre-compressed test blobs (gzip ratio 0.69), so vendoring them verbatim would add ~3 GB to
+this repo and part 5 exceeds GitHub's 100 MB blob limit — no push could carry it. The
+evalplus and bigcodebench vendoring here is verbatim because those files are small; this one
+is pinned the next way: scripts/lcb_v6.py --mode fetch downloads each part, asserts its
+sha256 and byte size against release_v6.sha256 before a run, and asserts the official
+composition (1055 problems, the window bounds) after; the run's JSON cites the same hashes.
+The parts themselves live under runs/ (gitignored), fetched once on the machine that runs.
+
+Prompt shape and scorer are mirrored from the official runner repository
+github.com/LiveCodeBench/LiveCodeBench at commit
+28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24 (2026-11-25, MIT LICENSE): the codegeneration
+prompt for a chat model (PromptConstants.SYSTEM_MESSAGE_GENERIC +
+get_generic_question_template_answer, lcb_runner/prompts/code_generation.py), the answer
+extraction (lcb_runner/utils/extraction_utils.py extract_code), and the test execution
+semantics (lcb_runner/evaluation/testing_util.py run_test and its helpers, run one process
+per generation with the official global timeout). The mirrored code keeps its MIT
+attribution where it lives.
+
+Licence: the runner repository is MIT (its LICENSE, Copyright (c) 2024 LiveCodeBench). The
+HF dataset card lists licence "cc" while the dataset's own loading script states
+"MIT License"; both are recorded here as upstream states them, and the tasks are committed
+nowhere by us — every machine fetches the same pinned bytes.
+
+What it is for: the first independent, leaderboard-grade sub-4B LiveCodeBench row
+(docs/plan/frontier-benchmarks.md §2: no official board lists any model <= 8B; MiniCPM5-2B's
+card claims LCB v6 69.1 from an undisclosed internal repro, and §6 item 2 asks our own
+stated-decoding row of it), beside the honest-selection reporting rules of §5.

@@ -1,0 +1,296 @@
+{
+ "what": "descriptive gap read: the public EvalPlus board against our committed rows; point estimates only, no pairing possible (the board ships no per-task data); not a claim",
+ "board": {
+  "source": "third_party/evalplus/leaderboard-results.json",
+  "sha256": "e6837dc3b94f32cb1da0ced012e52edc4a722007b684df5b63da029bbd3b46d2",
+  "fetched": "2026-11-25",
+  "caveats": [
+   "the board ranks greedy pass@1; its MBPP/MBPP+ are 399 hand-verified tasks, our own board scores MBPP+ n=378, so cross-board MBPP+ differs by the denominator as well as the tasks",
+   "the board's newest row is 2024-era; 2025-2026 small models are read separately from their own cards"
+  ]
+ },
+ "best_public": {
+  "le4B": {
+   "model": "DeepSeek-Coder-1.3B-instruct",
+   "size": 1.3,
+   "open_data": "NONE",
+   "humanevalplus": 0.604,
+   "mbppplus": 0.5479999999999999,
+   "avg": 0.576,
+   "prompted": true,
+   "link": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct"
+  },
+  "le9B": {
+   "model": "OpenCoder-8B-Instruct",
+   "size": 8.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.774,
+   "mbppplus": 0.7140000000000001,
+   "avg": 0.7440000000000001,
+   "prompted": true,
+   "link": "https://huggingface.co/infly/OpenCoder-8B-Instruct"
+  },
+  "frontier": {
+   "model": "O1 Preview (Sept 2024)",
+   "size": null,
+   "open_data": "NONE",
+   "humanevalplus": 0.89,
+   "mbppplus": 0.802,
+   "avg": 0.846,
+   "prompted": true,
+   "link": "https://platform.openai.com/docs/models/"
+  }
+ },
+ "public_rows_le4B": [
+  {
+   "model": "DeepSeek-Coder-1.3B-instruct",
+   "size": 1.3,
+   "open_data": "NONE",
+   "humanevalplus": 0.604,
+   "mbppplus": 0.5479999999999999,
+   "avg": 0.576,
+   "prompted": true,
+   "link": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct"
+  },
+  {
+   "model": "Phi-3-mini-4k-instruct",
+   "size": 3.8,
+   "open_data": "NONE",
+   "humanevalplus": 0.591,
+   "mbppplus": 0.542,
+   "avg": 0.5665,
+   "prompted": true,
+   "link": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"
+  },
+  {
+   "model": "phi-2-2.7B",
+   "size": 2.7,
+   "open_data": "NONE",
+   "humanevalplus": 0.451,
+   "mbppplus": 0.542,
+   "avg": 0.49650000000000005,
+   "prompted": false,
+   "link": "https://huggingface.co/microsoft/phi-2"
+  },
+  {
+   "model": "DeepSeek-Coder-1.3B-base",
+   "size": 1.3,
+   "open_data": "NONE",
+   "humanevalplus": 0.256,
+   "mbppplus": 0.479,
+   "avg": 0.3675,
+   "prompted": false,
+   "link": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base"
+  },
+  {
+   "model": "stable-code-3B",
+   "size": 3.0,
+   "open_data": "Full",
+   "humanevalplus": 0.256,
+   "mbppplus": 0.45799999999999996,
+   "avg": 0.35700000000000004,
+   "prompted": false,
+   "link": "https://huggingface.co/stabilityai/stable-code-3b"
+  },
+  {
+   "model": "codegemma-2b",
+   "size": 2.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.207,
+   "mbppplus": 0.466,
+   "avg": 0.33649999999999997,
+   "prompted": false,
+   "link": "https://huggingface.co/google/codegemma-2b"
+  },
+  {
+   "model": "CodeT5+-2B",
+   "size": 2.0,
+   "open_data": "Full",
+   "humanevalplus": 0.22,
+   "mbppplus": 0.381,
+   "avg": 0.3005,
+   "prompted": false,
+   "link": "https://blog.salesforceairesearch.com/codet5/"
+  },
+  {
+   "model": "CodeGen-2B",
+   "size": 2.0,
+   "open_data": "Full",
+   "humanevalplus": 0.226,
+   "mbppplus": 0.36,
+   "avg": 0.293,
+   "prompted": false,
+   "link": "https://arxiv.org/abs/2203.13474"
+  },
+  {
+   "model": "gemma-2b",
+   "size": 2.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.207,
+   "mbppplus": 0.341,
+   "avg": 0.27399999999999997,
+   "prompted": false,
+   "link": "https://huggingface.co/google/gemma-2b"
+  },
+  {
+   "model": "zyte-1B",
+   "size": 1.0,
+   "open_data": "Partial",
+   "humanevalplus": 0.018000000000000002,
+   "mbppplus": 0.075,
+   "avg": 0.04650000000000001,
+   "prompted": true,
+   "link": "https://huggingface.co/aihub-app/zyte-1B"
+  }
+ ],
+ "public_rows_4to9B": [
+  {
+   "model": "OpenCoder-8B-Instruct",
+   "size": 8.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.774,
+   "mbppplus": 0.7140000000000001,
+   "avg": 0.7440000000000001,
+   "prompted": true,
+   "link": "https://huggingface.co/infly/OpenCoder-8B-Instruct"
+  },
+  {
+   "model": "CodeQwen1.5-7B-Chat",
+   "size": 7,
+   "open_data": "NONE",
+   "humanevalplus": 0.787,
+   "mbppplus": 0.69,
+   "avg": 0.7384999999999999,
+   "prompted": true,
+   "link": "https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat"
+  },
+  {
+   "model": "Artigenz-Coder-DS-6.7B",
+   "size": 6.7,
+   "open_data": "NONE",
+   "humanevalplus": 0.726,
+   "mbppplus": 0.696,
+   "avg": 0.711,
+   "prompted": true,
+   "link": "https://huggingface.co/Artigenz/Artigenz-Coder-DS-6.7B"
+  },
+  {
+   "model": "Magicoder-S-DS-6.7B",
+   "size": 6.7,
+   "open_data": "Partial",
+   "humanevalplus": 0.713,
+   "mbppplus": 0.69,
+   "avg": 0.7015,
+   "prompted": true,
+   "link": "https://huggingface.co/ise-uiuc/Magicoder-S-DS-6.7B"
+  },
+  {
+   "model": "OpenCodeInterpreter-DS-6.7B",
+   "size": 6.7,
+   "open_data": "Partial",
+   "humanevalplus": 0.72,
+   "mbppplus": 0.664,
+   "avg": 0.6920000000000001,
+   "prompted": true,
+   "link": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-6.7B"
+  },
+  {
+   "model": "DeepSeek-Coder-6.7B-instruct",
+   "size": 6.7,
+   "open_data": "NONE",
+   "humanevalplus": 0.713,
+   "mbppplus": 0.6559999999999999,
+   "avg": 0.6844999999999999,
+   "prompted": true,
+   "link": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct"
+  },
+  {
+   "model": "DeepSeek-Coder-7B-instruct-v1.5",
+   "size": 7.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.713,
+   "mbppplus": 0.622,
+   "avg": 0.6675,
+   "prompted": true,
+   "link": "https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5"
+  },
+  {
+   "model": "WaveCoder-Ultra-6.7B",
+   "size": 7.0,
+   "open_data": "NONE",
+   "humanevalplus": 0.695,
+   "mbppplus": 0.635,
+   "avg": 0.665,
+   "prompted": true,
+   "link": "https://huggingface.co/microsoft/wavecoder-ultra-6.7b"
+  }
+ ],
+ "ours": [
+  {
+   "model": "minicpm5-2b-nf4 (no-think)",
+   "kind": "greedy",
+   "scope": "single greedy call, nf4, HE+ n=164 / MB+ n=378",
+   "source": "docs/log/leaderboard.json",
+   "humanevalplus": 0.7866,
+   "mbppplus": 0.619,
+   "avg": 0.7028,
+   "pooled": null,
+   "floor_pooled": null,
+   "ceiling_pooled": null
+  },
+  {
+   "model": "minicpm5-2b-nf4-think (budget 1536)",
+   "kind": "greedy",
+   "scope": "single call with budgeted thinking, nf4",
+   "source": "docs/log/leaderboard.json",
+   "humanevalplus": 0.8293,
+   "mbppplus": 0.6958,
+   "avg": 0.7625500000000001,
+   "pooled": null,
+   "floor_pooled": null,
+   "ceiling_pooled": null
+  },
+  {
+   "model": "minicpm5-2b-nf4 + selection N=16",
+   "kind": "selection",
+   "scope": "leak-free disjoint scope; the (B) claim's setting",
+   "source": "docs/log/bestofn/minicpm5-2b-nf4/bestofn.json",
+   "humanevalplus": 0.9207,
+   "mbppplus": 0.7215,
+   "avg": 0.8210999999999999,
+   "pooled": 0.7819,
+   "floor_pooled": 0.6784,
+   "ceiling_pooled": 0.8281
+  },
+  {
+   "model": "minicpm5-2b + cascade, q8_0 (standard)",
+   "kind": "cascade",
+   "scope": "LEAKED by construction (selector saw base inputs); the labelled half of its pair, never alone beside a published number",
+   "source": "docs/log/cascade-gguf-pair-q8.json",
+   "humanevalplus": 0.9207,
+   "mbppplus": 0.7328,
+   "avg": 0.82675,
+   "pooled": 0.7897,
+   "floor_pooled": null,
+   "ceiling_pooled": null
+  },
+  {
+   "model": "minicpm5-2b + cascade (real-user checks)",
+   "kind": "cascade",
+   "scope": "checked by the prompt's own examples only (no benchmark-supplied inputs); the honest real-user number",
+   "source": "docs/log/bestofn/minicpm5-2b-nf4/cascade-real.json",
+   "humanevalplus": 0.8841,
+   "mbppplus": 0.7135,
+   "avg": 0.7988,
+   "pooled": 0.7652,
+   "floor_pooled": null,
+   "ceiling_pooled": null
+  }
+ ],
+ "point_estimate_gaps": {
+  "best_public_le4B_avg": 0.576,
+  "our_greedy_nothink_avg": 0.7028,
+  "our_selection_disjoint_avg": 0.8210999999999999,
+  "our_cascade_realuser_avg": 0.7988
+ }
+}

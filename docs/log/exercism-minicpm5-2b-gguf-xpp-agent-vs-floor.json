@@ -1,0 +1,245 @@
+{
+ "what": "the agent cells' claims, paired by exercise (scripts/exercism_agent_read.py)",
+ "agent": "docs/log/exercism-minicpm5-2b-gguf-xpp-agent.json",
+ "agent_work": "docs/log/exercism/minicpm5-2b-gguf-xpp-agent",
+ "floor": "docs/log/exercism/minicpm5-2b-gguf-xpp-aider",
+ "versus": null,
+ "versus_work": null,
+ "tokenizer": null,
+ "model": "gguf:runs/minicpm5-gguf/minicpm5-2b-q8_0.gguf",
+ "set": "xpp",
+ "constrain_action": false,
+ "episodes": {
+  "status": {
+   "submitted": 57,
+   "step_limit": 2,
+   "format_errors": 0,
+   "context_limit": 21
+  },
+  "mean_calls": 14.31,
+  "timeouts": 4
+ },
+ "vs_floor": {
+  "n": 80,
+  "mine": 57,
+  "theirs": 16,
+  "won": 41,
+  "lost": 0,
+  "mcnemar_p": 9.094947017729282e-13,
+  "holds": true,
+  "won_on": [
+   "active-minutes",
+   "backup-retention",
+   "baggage-fee",
+   "bin-putaway",
+   "bundle-pricing",
+   "case-packs",
+   "container-fill",
+   "expiry-status",
+   "ferry-fare",
+   "habit-streaks",
+   "hydration-schedule",
+   "hydration-tally",
+   "linear-progression",
+   "locker-fit",
+   "mac-address",
+   "maintenance-window",
+   "needs-reorder",
+   "pace-zones",
+   "pacing-plan",
+   "password-policy",
+   "pick-route",
+   "plate-loader",
+   "raid-capacity",
+   "receipt-total",
+   "reorder-planner",
+   "rest-days",
+   "return-refund",
+   "route-legs",
+   "selling-price",
+   "set-volume",
+   "shipping-fee",
+   "shipping-quote",
+   "shipping-rates",
+   "sleep-log",
+   "step-goal",
+   "step-streak",
+   "stock-label",
+   "stock-ledger",
+   "training-plan",
+   "umask-apply",
+   "working-weights"
+  ],
+  "lost_on": []
+ },
+ "protocol": {
+  "replies": 1145,
+  "blocks": {
+   "0": 5,
+   "1": 1140,
+   "2+": 0
+  },
+  "two_or_more_share": 0.0,
+  "token_cap": 5,
+  "repeated_commands": {
+   "n": 247,
+   "of": 1140
+  },
+  "test_commands": {
+   "pytest": {
+    "ran": 33,
+    "by_returncode": {
+     "1": 33
+    }
+   },
+   "unittest": {
+    "ran": 255,
+    "by_returncode": {
+     "0": 132,
+     "1": 122,
+     "None": 1
+    }
+   }
+  }
+ },
+ "cost": {
+  "calls_per_exercise": 14.31,
+  "seconds_per_exercise": {
+   "mean": 77.2,
+   "median": 51.1,
+   "exact": true
+  },
+  "served": {
+   "decode_tok_s": 137.5,
+   "prompt_tok_s": 1236.3,
+   "drafted": 541152.0,
+   "draft_accepted": 331934.0,
+   "acceptance": 0.613,
+   "totals": {
+    "replies": 1145,
+    "predicted_n": 410389.0,
+    "predicted_ms": 2983736.402,
+    "prompt_n": 3330724.0,
+    "prompt_ms": 2694027.331,
+    "draft_n": 541152.0,
+    "draft_n_accepted": 331934.0
+   }
+  }
+ },
+ "cracks": [
+  {
+   "cell": "ended on context_limit",
+   "number": 21,
+   "of_failures": 23,
+   "expected": null,
+   "probe": "chars says what filled the requests, replies (kept whole) or outputs; a cap on a kept reply (the arm's cut) or a smaller observation window is the arm",
+   "cost": "CPU first, then an attempt the size of the cell",
+   "exercises": [
+    "chmod-symbolic",
+    "cron-next-run",
+    "delivery-estimate",
+    "env-file",
+    "fare-capping",
+    "fuel-log",
+    "interval-timer",
+    "log-rotation",
+    "lot-picking",
+    "luggage-check",
+    "manifest-parser",
+    "next-departure",
+    "parcel-tracking",
+    "promo-engine",
+    "quota-manager",
+    "race-results",
+    "shuttle-booking",
+    "tiered-price",
+    "uptime-report",
+    "version-bump",
+    "workout-log"
+   ],
+   "commands": {
+    "ran": 413,
+    "distinct": 290
+   },
+   "pytest": {
+    "episodes": 11,
+    "runs": 11
+   },
+   "chars": {
+    "replies": 893929,
+    "outputs": 758913
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "ended on step_limit",
+   "number": 2,
+   "of_failures": 23,
+   "expected": null,
+   "probe": "commands ran against distinct says whether these episodes loop; a stop on a repeated command is the cheapest arm",
+   "cost": "CPU first, then an attempt the size of the cell",
+   "exercises": [
+    "byte-size-parser",
+    "config-merge"
+   ],
+   "commands": {
+    "ran": 60,
+    "distinct": 39
+   },
+   "pytest": {
+    "episodes": 2,
+    "runs": 2
+   },
+   "chars": {
+    "replies": 83508,
+    "outputs": 61092
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "ended on format_errors",
+   "number": 0,
+   "of_failures": 23,
+   "expected": "most of the episodes (MiniCPM5-2B)",
+   "probe": "read these episodes' replies: two or more blocks is what the arm cuts, none is prose it cannot fix",
+   "cost": "CPU, minutes",
+   "exercises": [],
+   "commands": {
+    "ran": 0,
+    "distinct": 0
+   },
+   "pytest": {
+    "episodes": 0,
+    "runs": 0
+   },
+   "chars": {
+    "replies": 0,
+    "outputs": 0
+   },
+   "first_reply_cut": 0
+  },
+  {
+   "cell": "submitted, tests fail",
+   "number": 0,
+   "of_failures": 23,
+   "expected": null,
+   "probe": "read the submitted patches against the tests' failures",
+   "cost": "CPU, minutes",
+   "exercises": [],
+   "commands": {
+    "ran": 0,
+    "distinct": 0
+   },
+   "pytest": {
+    "episodes": 0,
+    "runs": 0
+   },
+   "chars": {
+    "replies": 0,
+    "outputs": 0
+   },
+   "empty_patches": 0,
+   "first_reply_cut": 0
+  }
+ ]
+}
