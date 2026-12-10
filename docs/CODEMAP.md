@@ -22,8 +22,8 @@ guessing), and some of it still carries the lab's lineage in its name and docstr
 - **Runtime (7):** `agent_gguf.py`, `bwrap_box.py`, `cascade_gguf.py`, `dory_llamacpp.py`, `gguf_convert.py`,
   `minicpm_gguf.py`, `thermal_probe.py`.
 - **The coder (4):** `coder_app.py`, `coder_docs.py`, `coder_server.py`, `toolagent.py`.
-- **Benchmarks and their reads (12):** `lcb_close.py`, `lcb_close_merge.py`, `lcb_comparand.py`,
-  `lcb_comparand_gguf.py`, `lcb_cost_gate.py`, `lcb_sample_read.py`, `lcb_stock_weights.py`, `lcb_v6.py`,
+- **Benchmarks and their reads (11):** `lcb_close.py`, `lcb_close_merge.py`, `lcb_comparand.py`,
+  `lcb_cost_gate.py`, `lcb_sample_read.py`, `lcb_stock_weights.py`, `lcb_v6.py`,
   `exercism.py`, `base_search_read.py`, `rescore_records.py`, `thinking_loops.py`.
 - **Decoding and scoring, shared (7):** `answer_anatomy.py`, `bench_general.py`, `bench_product.py`, `codeagent.py`,
   `codebars.py`, `codegen.py`, `evalmodel.py`. The board's loaders, prompts and scorer; the entry points import them.

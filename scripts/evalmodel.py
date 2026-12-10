@@ -318,7 +318,7 @@ def leaderboard(reg: dict, root: Path = ROOT) -> dict:
     out = {"what": "Every registered model on every bar, the same way (decision 79, phase B)",
            "reference": reg.get("reference"), "rows": {}}
     for name, bars in rows.items():
-        # a row's flag travels with it (Qwen2.5-Coder-3B's licence, decision 80: the internal board only until read)
+        # a row's flag travels with it (a licence flag on a comparand's row: the internal board only)
         row = reg["rows"][name]
         out["rows"][name] = {"spec": row.get("spec"), "flag": row.get("flag"), "bars": {
             bar: {**{k: v for k, v in got.items() if k != "per"},
